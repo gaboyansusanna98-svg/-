@@ -1,75 +1,9 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RSVP — Админ-панель</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="admin.css" />
-</head>
-<body class="admin-page">
-  <main class="admin-shell">
-    <section id="loginView" class="admin-card login-card">
-      <p class="eyebrow">Панель организатора</p>
-      <h1>Вход</h1>
-      <form id="loginForm">
-        <label>Email<input id="email" type="email" required /></label>
-        <label>Пароль<input id="password" type="password" required /></label>
-        <button class="btn btn-primary" type="submit">Войти</button>
-        <p id="loginStatus" class="muted"></p>
-      </form>
-    </section>
-
-    <section id="dashboardView" class="dashboard hidden">
-      <header class="admin-header">
-        <div><p class="eyebrow">RSVP Dashboard</p><h1>Ответы гостей</h1></div>
-        <div class="admin-actions"><button id="exportBtn" class="btn btn-light">Скачать CSV</button><button id="refreshBtn" class="btn btn-light">Обновить</button><button id="logoutBtn" class="btn btn-dark">Выйти</button></div>
-      </header>
-
-
-      <section class="admin-card settings-card">
-        <div class="table-toolbar"><div><p class="eyebrow">Конструктор сайта</p><h2>Настройки приглашения</h2></div><button id="saveSettingsBtn" class="btn btn-primary" type="button">Сохранить сайт</button></div>
-        <p class="muted">Изменения сохраняются онлайн и сразу появляются на странице приглашения.</p>
-        <form id="settingsForm" class="settings-grid">
-          <label>Имя невесты<input id="setBride" type="text" required></label>
-          <label>Имя жениха<input id="setGroom" type="text" required></label>
-          <label>Дата и время<input id="setEventDate" type="datetime-local" required></label>
-          <label>Дата красивым текстом<input id="setEventDateText" type="text" placeholder="12 сентября 2026"></label>
-          <label>Название ресторана<input id="setVenueName" type="text"></label>
-          <label>Адрес<input id="setVenueAddress" type="text"></label>
-          <label class="wide">Ссылка на карту<input id="setMapUrl" type="url" placeholder="https://maps.google.com/..."></label>
-          <label>Ответить до<input id="setRsvpDeadline" type="text" placeholder="20 августа 2026"></label>
-          <label>Основной цвет<input id="setAccent" type="color" value="#7b6f58"></label>
-          <label class="wide">Ссылка на главную фотографию<input id="setHeroImage" type="url" placeholder="https://...jpg"></label>
-          <label class="wide">Текст истории<textarea id="setStoryText" rows="4"></textarea></label>
-          <label class="wide">Дресс-код<textarea id="setDressCode" rows="3"></textarea></label>
-          <label class="wide">Пожелание о цветах<textarea id="setFlowers" rows="3"></textarea></label>
-          <label class="wide">Пожелание о подарках<textarea id="setGifts" rows="3"></textarea></label>
-        </form>
-        <p id="settingsStatus" class="muted"></p>
-      </section>
-
-      <div class="stats-grid">
-        <article><span>Всего ответов</span><strong id="totalResponses">0</strong></article>
-        <article><span>Придут</span><strong id="yesResponses">0</strong></article>
-        <article><span>Всего гостей</span><strong id="totalGuests">0</strong></article>
-        <article><span>Не придут</span><strong id="noResponses">0</strong></article>
-      </div>
-
-      <div class="admin-card table-card">
-        <div class="table-toolbar"><h2>Список ответов</h2><input id="searchInput" type="search" placeholder="Поиск по имени или телефону" /></div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Имя</th><th>Ответ</th><th>Гостей</th><th>Дети</th><th>Напитки</th><th>Питание</th><th>Телефон</th><th>Комментарий</th><th>Дата</th></tr></thead>
-            <tbody id="responsesBody"></tbody>
-          </table>
-        </div>
-        <p id="emptyState" class="empty hidden">Ответов пока нет.</p>
-      </div>
-    </section>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script>
-  <script src="admin.js"></script>
-</body>
-</html>
+<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wedding Studio — Конструктор</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css"></head><body class="admin-page">
+<main class="admin-shell"><section id="loginView" class="admin-card login-card"><span class="admin-logo">WS</span><p class="eyebrow">Wedding Studio</p><h1>Панель управления</h1><p class="muted">Введите email и пароль владельца проекта.</p><form id="loginForm"><label>Email<input id="email" type="email" required autocomplete="email"></label><label>Пароль<input id="password" type="password" required autocomplete="current-password"></label><button class="btn btn-primary">Войти</button><p id="loginStatus" class="status-text"></p></form></section>
+<section id="dashboardView" class="dashboard hidden"><header class="admin-header"><div><p class="eyebrow">Wedding Studio</p><h1>Конструктор приглашения</h1><a id="previewLink" class="preview-link" href="index.html" target="_blank">Открыть сайт ↗</a></div><div class="admin-actions"><button id="refreshBtn" class="btn btn-light">Обновить</button><button id="logoutBtn" class="btn btn-dark">Выйти</button></div></header>
+<nav class="tabs"><button class="tab active" data-tab="content">Содержание</button><button class="tab" data-tab="photos">Фотографии</button><button class="tab" data-tab="program">Программа</button><button class="tab" data-tab="guests">Гости</button></nav>
+<section id="tab-content" class="tab-panel active"><div class="admin-card"><div class="panel-head"><div><p class="eyebrow">Основные настройки</p><h2>Тексты и оформление</h2></div><button id="saveSettingsBtn" class="btn btn-primary">Сохранить сайт</button></div><form class="settings-grid" id="settingsForm"><label>Имя невесты<input id="setBride"></label><label>Имя жениха<input id="setGroom"></label><label>Дата и время<input id="setEventDate" type="datetime-local"></label><label>Дата красивым текстом<input id="setEventDateText"></label><label class="wide">Надпись над именами<input id="setHeroEyebrow"></label><label class="wide">Текст на обложке<textarea id="setHeroCopy" rows="2"></textarea></label><label class="wide">История пары<textarea id="setStoryText" rows="5"></textarea></label><label class="wide">Цитата на фотоблоке<input id="setPhotoQuote"></label><label>Название места<input id="setVenueName"></label><label>Адрес<input id="setVenueAddress"></label><label class="wide">Примечание о месте<textarea id="setVenueNote" rows="2"></textarea></label><label class="wide">Ссылка на карту<input id="setMapUrl" type="url"></label><label>Ответить до<input id="setRsvpDeadline"></label><label>Основной цвет<input id="setAccent" type="color"></label><label>Фон сайта<input id="setBackground" type="color"></label><label class="wide">Дресс-код<textarea id="setDressCode" rows="3"></textarea></label><label class="wide">Пожелание о цветах<textarea id="setFlowers" rows="3"></textarea></label><label class="wide">Пожелание о подарках<textarea id="setGifts" rows="3"></textarea></label><label class="wide">Цвета дресс-кода через запятую<input id="setPalette" placeholder="#f1ece0, #b9aa8d, #7d8d74"></label><label class="wide">Напитки через запятую<input id="setDrinks" placeholder="Вино, Шампанское, Коньяк"></label></form><p id="settingsStatus" class="status-text"></p></div></section>
+<section id="tab-photos" class="tab-panel"><div class="admin-card"><div class="panel-head"><div><p class="eyebrow">Медиатека</p><h2>Обложки и галерея</h2></div><button id="savePhotosBtn" class="btn btn-primary">Сохранить фотографии</button></div><div class="upload-grid"><div class="upload-box"><h3>Обложки</h3><p>Можно выбрать несколько фото. Они будут плавно меняться на первом экране.</p><input id="coverUpload" type="file" accept="image/*" multiple><label class="upload-button" for="coverUpload">＋ Загрузить обложки</label><div id="coverList" class="photo-manager"></div></div><div class="upload-box"><h3>Фото места</h3><p>Фотография ресторана или площадки.</p><input id="venueUpload" type="file" accept="image/*"><label class="upload-button" for="venueUpload">＋ Загрузить фото места</label><div id="venuePreview" class="photo-manager single"></div></div></div><div class="upload-box gallery-manager"><h3>Галерея пары</h3><p>Выберите сразу несколько фотографий. Удалять и менять порядок можно кнопками.</p><input id="galleryUpload" type="file" accept="image/*" multiple><label class="upload-button" for="galleryUpload">＋ Добавить фотографии</label><div id="galleryList" class="photo-manager"></div></div><p id="photoStatus" class="status-text"></p></div></section>
+<section id="tab-program" class="tab-panel"><div class="admin-card"><div class="panel-head"><div><p class="eyebrow">Тайминг</p><h2>Программа дня</h2></div><div><button id="addProgramBtn" class="btn btn-light">＋ Добавить</button><button id="saveProgramBtn" class="btn btn-primary">Сохранить</button></div></div><div id="programEditor" class="program-editor"></div><p id="programStatus" class="status-text"></p></div></section>
+<section id="tab-guests" class="tab-panel"><div class="stats-grid"><article><span>Всего ответов</span><strong id="totalResponses">0</strong></article><article><span>Придут</span><strong id="yesResponses">0</strong></article><article><span>Всего гостей</span><strong id="totalGuests">0</strong></article><article><span>Не придут</span><strong id="noResponses">0</strong></article></div><div class="admin-card"><div class="panel-head"><h2>Ответы гостей</h2><div class="guest-tools"><input id="searchInput" type="search" placeholder="Поиск"><button id="exportBtn" class="btn btn-light">Скачать CSV</button></div></div><div class="table-wrap"><table><thead><tr><th>Имя</th><th>Ответ</th><th>Гостей</th><th>Дети</th><th>Напитки</th><th>Питание</th><th>Телефон</th><th>Комментарий</th><th>Дата</th></tr></thead><tbody id="responsesBody"></tbody></table></div><p id="emptyState" class="empty hidden">Ответов пока нет.</p></div></section>
+</section></main><div id="adminToast" class="toast"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="admin.js"></script></body></html>

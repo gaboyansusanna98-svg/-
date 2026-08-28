@@ -1,50 +1,22 @@
-const DEFAULT_SETTINGS = {
-  bride: 'Анна', groom: 'Максим', eventDate: '2026-09-12T16:00:00+04:00',
-  eventDateText: '12 сентября 2026', venueName: 'Ресторан «Сад»',
-  venueAddress: 'г. Ереван, ул. Примерная, 12', mapUrl: 'https://maps.google.com',
-  rsvpDeadline: '20 августа 2026', heroImage: '', accent: '#7b6f58',
-  storyText: 'Когда-то мы просто встретились. Потом появились долгие разговоры, совместные поездки и тысячи маленьких моментов, которые стали нашей общей жизнью.',
-  dressCode: 'Будем рады видеть вас в вечерних образах спокойных природных оттенков.',
-  flowers: 'Вместо букетов можно подарить бутылку любимого вина для нашей семейной коллекции.',
-  gifts: 'Главный подарок для нас — ваше присутствие. Остальное можно удобно поместить в конверт.'
-};
-let SETTINGS = {...DEFAULT_SETTINGS};
-const $ = s => document.querySelector(s);
-const config = window.INVITE_CONFIG || {};
-const isConfigured = config.supabaseUrl && !config.supabaseUrl.includes('PASTE_') && config.supabaseAnonKey && !config.supabaseAnonKey.includes('PASTE_');
-const db = isConfigured ? window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey) : null;
-
-function initials(){ return `${SETTINGS.bride?.[0]||''} · ${SETTINGS.groom?.[0]||''}`.toUpperCase(); }
-function applySettings(){
-  $('#brideName').textContent=SETTINGS.bride; $('#groomName').textContent=SETTINGS.groom;
-  $('#eventDateText').textContent=SETTINGS.eventDateText; $('#venueName').textContent=SETTINGS.venueName;
-  $('#venueAddress').textContent=SETTINGS.venueAddress; $('#mapLink').href=SETTINGS.mapUrl;
-  $('#rsvpDeadline').textContent=SETTINGS.rsvpDeadline; $('#signatureNames').textContent=`${SETTINGS.bride} и ${SETTINGS.groom}`;
-  $('#brandTop').textContent=initials(); $('#brandFooter').textContent=initials();
-  $('#storyText').textContent=SETTINGS.storyText; $('#dressCodeText').textContent=SETTINGS.dressCode;
-  $('#flowersText').textContent=SETTINGS.flowers; $('#giftsText').textContent=SETTINGS.gifts;
-  document.documentElement.style.setProperty('--accent', SETTINGS.accent || DEFAULT_SETTINGS.accent);
-  document.documentElement.style.setProperty('--accent-dark', SETTINGS.accent || DEFAULT_SETTINGS.accent);
-  const photo=$('#heroPhoto'); photo.style.backgroundImage=SETTINGS.heroImage ? `linear-gradient(rgba(20,24,20,.28),rgba(20,24,20,.55)),url("${SETTINGS.heroImage.replaceAll('"','%22')}")` : '';
-  photo.classList.toggle('has-image',Boolean(SETTINGS.heroImage));
-  document.title=`${SETTINGS.bride} & ${SETTINGS.groom} — Приглашение`;
-}
-async function loadSettings(){
-  if(!db){ applySettings(); return; }
-  const {data,error}=await db.from('event_settings').select('settings').eq('event_id',config.eventId).maybeSingle();
-  if(!error && data?.settings) SETTINGS={...DEFAULT_SETTINGS,...data.settings};
-  applySettings(); updateCountdown();
-}
-function updateCountdown(){
-  const diff=Math.max(0,new Date(SETTINGS.eventDate).getTime()-Date.now());
-  $('#days').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
-  $('#hours').textContent=String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
-  $('#minutes').textContent=String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
-  $('#seconds').textContent=String(Math.floor((diff%60000)/1000)).padStart(2,'0');
-}
-function setupReveal(){ const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');o.unobserve(e.target)}}),{threshold:.12}); document.querySelectorAll('.reveal').forEach(x=>o.observe(x)); }
-function showToast(text){ const t=$('#toast');t.textContent=text;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600); }
-function setupAttendanceToggle(){ document.querySelectorAll('input[name="attendance"]').forEach(r=>r.addEventListener('change',()=>{const c=r.value==='yes'&&r.checked;['#guestCountLabel','#childrenLabel','#drinksField','#foodLabel'].forEach(s=>$(s).classList.toggle('hidden',!c));$('#guestCount').disabled=!c;})); }
-function setupRsvp(){ const f=$('#rsvpForm'),b=f.querySelector('button[type="submit"]'); if(!isConfigured)$('#formStatus').textContent='Демо-режим: подключите Supabase по инструкции.';
- f.addEventListener('submit',async e=>{e.preventDefault();const a=document.querySelector('input[name="attendance"]:checked')?.value,n=$('#guestName').value.trim();if(!n||!a)return;if(!db)return showToast('Сначала подключите Supabase');b.disabled=true;b.textContent='Сохраняем…';const {error}=await db.from('rsvp_responses').insert({event_id:config.eventId,guest_name:n,phone:$('#guestPhone').value.trim(),attendance:a,guest_count:a==='yes'?Number($('#guestCount').value):0,children_count:a==='yes'?Number($('#childrenCount').value):0,drinks:a==='yes'?[...document.querySelectorAll('input[name="drinks"]:checked')].map(x=>x.value).join(', '):'',food_preferences:a==='yes'?$('#foodPreferences').value.trim():'',comment:$('#guestComment').value.trim()});b.disabled=false;b.textContent='Отправить ответ';if(error){$('#formStatus').textContent='Не удалось сохранить. Попробуйте ещё раз.';return showToast('Ошибка отправки')}f.reset();$('#formStatus').textContent='Спасибо! Ваш ответ сохранён.';showToast('Ответ сохранён ✓');}); }
-applySettings(); loadSettings(); updateCountdown(); setInterval(updateCountdown,1000); setupReveal(); setupAttendanceToggle(); setupRsvp();
+const DEFAULTS={bride:'Анна',groom:'Максим',eventDate:'2026-09-12T16:00:00+04:00',eventDateText:'12 сентября 2026',heroEyebrow:'С любовью приглашаем вас',heroCopy:'В этот особенный день нам хочется видеть рядом самых близких людей.',storyText:'Когда-то мы просто встретились. Потом появились долгие разговоры, совместные поездки и тысячи маленьких моментов, которые стали нашей общей жизнью.',photoQuote:'Мы сохраним этот день в сердце навсегда',venueName:'Ресторан «Сад»',venueAddress:'г. Ереван, ул. Примерная, 12',venueNote:'Начало сбора гостей в 15:30. Просим приехать немного заранее.',mapUrl:'https://maps.google.com',rsvpDeadline:'20 августа 2026',accent:'#667362',background:'#f4efe6',dressCode:'Будем рады видеть вас в вечерних образах спокойных природных оттенков.',flowers:'Вместо букетов можно подарить бутылку любимого вина для нашей семейной коллекции.',gifts:'Главный подарок для нас — ваше присутствие. Остальное можно удобно поместить в конверт.',heroImages:[],gallery:[],venueImage:'',palette:['#f1ece0','#b9aa8d','#7d8d74','#465b4e','#2f352f'],drinks:['Вино','Шампанское','Коньяк','Без алкоголя'],program:[{time:'15:30',title:'Сбор гостей',text:'Лёгкие напитки, музыка и тёплые встречи.',icon:'✦'},{time:'16:00',title:'Церемония',text:'Самый важный и трогательный момент дня.',icon:'♡'},{time:'17:00',title:'Праздничный ужин',text:'Тосты, музыка, танцы и вечер в кругу близких.',icon:'◇'}]};
+const $=s=>document.querySelector(s),cfg=window.INVITE_CONFIG||{};let S={...DEFAULTS},gallery=[],lightboxIndex=0,slideTimer;
+const configured=Boolean(cfg.supabaseUrl&&cfg.supabaseAnonKey&&!cfg.supabaseUrl.includes('PASTE_')&&!cfg.supabaseAnonKey.includes('PASTE_'));
+const db=configured&&window.supabase?window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey):null;
+function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
+function setText(id,v){const e=$(id);if(e)e.textContent=v??''}
+function initials(){return `${S.bride?.[0]||''} · ${S.groom?.[0]||''}`.toUpperCase()}
+function apply(){document.documentElement.style.setProperty('--accent',S.accent);document.documentElement.style.setProperty('--bg',S.background);setText('#brideName',S.bride);setText('#groomName',S.groom);setText('#eventDateText',S.eventDateText);setText('#heroEyebrow',S.heroEyebrow);setText('#heroCopy',S.heroCopy);setText('#storyText',S.storyText);setText('#photoQuote',S.photoQuote);setText('#signatureNames',`${S.bride} и ${S.groom}`);setText('#venueName',S.venueName);setText('#venueAddress',S.venueAddress);setText('#venueNote',S.venueNote);setText('#rsvpDeadline',S.rsvpDeadline);setText('#dressCodeText',S.dressCode);setText('#flowersText',S.flowers);setText('#giftsText',S.gifts);setText('#brandTop',initials());setText('#brandFooter',initials());$('#mapLink').href=S.mapUrl||'#';document.title=`${S.bride} & ${S.groom} — Приглашение`;renderHero();renderGallery();renderProgram();renderPalette();renderDrinks();renderVenue();updateCountdown()}
+function renderHero(){const host=$('#heroSlides'),imgs=(S.heroImages||[]).filter(Boolean);host.innerHTML='';if(!imgs.length){host.innerHTML='<div class="hero-slide active fallback"></div>';return}imgs.forEach((url,i)=>{const d=document.createElement('div');d.className='hero-slide'+(i===0?' active':'');d.style.backgroundImage=`url("${String(url).replaceAll('"','%22')}")`;host.appendChild(d)});clearInterval(slideTimer);let i=0;if(imgs.length>1)slideTimer=setInterval(()=>{const slides=[...host.children];slides[i].classList.remove('active');i=(i+1)%slides.length;slides[i].classList.add('active')},5500)}
+function renderGallery(){gallery=(S.gallery||[]).filter(Boolean);const host=$('#galleryGrid');host.innerHTML='';$('#galleryEmpty').classList.toggle('hidden',gallery.length>0);gallery.forEach((url,i)=>{const b=document.createElement('button');b.className='gallery-item reveal';b.innerHTML=`<img src="${esc(url)}" loading="lazy" alt="Фото ${i+1}"><span>Открыть</span>`;b.onclick=()=>openLightbox(i);host.appendChild(b)});setupReveal()}
+function renderProgram(){const host=$('#timeline');host.innerHTML=(S.program||[]).map((x,i)=>`<article class="timeline-item reveal"><div class="time">${esc(x.time)}</div><div class="dot"></div><div class="timeline-card"><span>${esc(x.icon||'✦')}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div></article>`).join('');setupReveal()}
+function renderPalette(){$('#palette').innerHTML=(S.palette||[]).map(c=>`<i style="background:${esc(c)}"></i>`).join('')}
+function renderDrinks(){$('#drinksOptions').innerHTML=(S.drinks||[]).map(x=>`<label class="choice"><input type="checkbox" name="drinks" value="${esc(x)}"><span>${esc(x)}</span></label>`).join('')}
+function renderVenue(){const p=$('#venuePhoto');if(S.venueImage){p.style.backgroundImage=`linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.15)),url("${String(S.venueImage).replaceAll('"','%22')}")`;p.classList.add('has-image')}else p.classList.remove('has-image');const f=$('#featurePhoto');const feature=(S.gallery||[])[0]||(S.heroImages||[])[1]||(S.heroImages||[])[0];if(feature)f.style.backgroundImage=`linear-gradient(rgba(20,25,20,.18),rgba(20,25,20,.38)),url("${String(feature).replaceAll('"','%22')}")`}
+async function load(){if(!db){apply();setText('#formStatus','Демо-режим: подключите Supabase в config.js.');return}const {data,error}=await db.from('event_settings').select('settings').eq('event_id',cfg.eventId).maybeSingle();if(!error&&data?.settings)S={...DEFAULTS,...data.settings};else S={...DEFAULTS,heroImages:cfg.coverImages||[],gallery:cfg.gallery||[]};apply()}
+function updateCountdown(){const diff=Math.max(0,new Date(S.eventDate).getTime()-Date.now());setText('#days',String(Math.floor(diff/864e5)).padStart(2,'0'));setText('#hours',String(Math.floor(diff%864e5/36e5)).padStart(2,'0'));setText('#minutes',String(Math.floor(diff%36e5/6e4)).padStart(2,'0'));setText('#seconds',String(Math.floor(diff%6e4/1e3)).padStart(2,'0'))}
+function setupReveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal:not(.visible)').forEach(x=>io.observe(x))}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)}
+function openLightbox(i){if(!gallery.length)return;lightboxIndex=i;$('#lightboxImage').src=gallery[i];$('#lightbox').classList.add('open');document.body.style.overflow='hidden'}function closeLightbox(){$('#lightbox').classList.remove('open');document.body.style.overflow=''}function moveLightbox(d){lightboxIndex=(lightboxIndex+d+gallery.length)%gallery.length;$('#lightboxImage').src=gallery[lightboxIndex]}
+function setupUI(){$('#menuBtn').onclick=()=>$('#navLinks').classList.toggle('open');document.querySelectorAll('#navLinks a').forEach(a=>a.onclick=()=>$('#navLinks').classList.remove('open'));$('#lightboxClose').onclick=closeLightbox;$('#lightboxPrev').onclick=()=>moveLightbox(-1);$('#lightboxNext').onclick=()=>moveLightbox(1);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();if($('#lightbox').classList.contains('open')&&e.key==='ArrowLeft')moveLightbox(-1);if($('#lightbox').classList.contains('open')&&e.key==='ArrowRight')moveLightbox(1)});document.querySelectorAll('input[name="attendance"]').forEach(r=>r.onchange=()=>$('#attendanceDetails').classList.toggle('hidden',r.value==='no'&&r.checked))}
+function setupRsvp(){const form=$('#rsvpForm'),btn=form.querySelector('button');form.onsubmit=async e=>{e.preventDefault();if(!db)return toast('Сначала подключите Supabase');const attendance=$('input[name="attendance"]:checked')?.value,name=$('#guestName').value.trim();if(!attendance||!name)return;btn.disabled=true;btn.textContent='Сохраняем…';const payload={event_id:cfg.eventId,guest_name:name,phone:$('#guestPhone').value.trim(),attendance,guest_count:attendance==='yes'?Number($('#guestCount').value):0,children_count:attendance==='yes'?Number($('#childrenCount').value):0,drinks:attendance==='yes'?[...document.querySelectorAll('input[name="drinks"]:checked')].map(x=>x.value).join(', '):'',food_preferences:attendance==='yes'?$('#foodPreferences').value.trim():'',comment:$('#guestComment').value.trim()};const {error}=await db.from('rsvp_responses').insert(payload);btn.disabled=false;btn.textContent='Отправить ответ';if(error){console.error(error);setText('#formStatus',`Не удалось сохранить: ${error.message}`);return toast('Ошибка отправки')}form.reset();$('#attendanceDetails').classList.remove('hidden');setText('#formStatus','Спасибо! Ваш ответ успешно сохранён.');toast('Ответ сохранён ✓')}}
+apply();load();setupUI();setupRsvp();setupReveal();setInterval(updateCountdown,1000);
