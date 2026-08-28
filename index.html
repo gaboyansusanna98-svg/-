@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Персональный сайт-приглашение на свадьбу" />
+  <title>Анна & Максим — Приглашение</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="hero-photo" id="heroPhoto"></div>
+    <div class="noise"></div>
+    <nav class="nav container">
+      <a class="brand" id="brandTop" href="#top">A · M</a>
+      <div class="nav-links">
+        <a href="#story">О нас</a>
+        <a href="#program">Программа</a>
+        <a href="#place">Место</a>
+        <a href="#rsvp">Ответить</a>
+      </div>
+    </nav>
+
+    <div class="hero-content container reveal">
+      <p class="eyebrow">С любовью приглашаем вас</p>
+      <h1><span id="brideName">Анна</span> <em>&</em> <span id="groomName">Максим</span></h1>
+      <p class="hero-date" id="eventDateText">12 сентября 2026</p>
+      <p class="hero-copy">В этот особенный день нам хочется видеть рядом самых близких людей.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#rsvp">Подтвердить участие</a>
+        <a class="btn btn-ghost" href="#program">Посмотреть программу</a>
+      </div>
+      <div class="countdown" aria-label="Обратный отсчет до события">
+        <div><strong id="days">00</strong><span>дней</span></div>
+        <div><strong id="hours">00</strong><span>часов</span></div>
+        <div><strong id="minutes">00</strong><span>минут</span></div>
+        <div><strong id="seconds">00</strong><span>секунд</span></div>
+      </div>
+    </div>
+
+    <a class="scroll-hint" href="#story" aria-label="Прокрутить вниз">↓</a>
+  </header>
+
+  <main>
+    <section class="section story" id="story">
+      <div class="container split">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Наша история</p>
+          <h2>Один день.<br />Одна семья.<br />Одна история.</h2>
+        </div>
+        <div class="story-card reveal">
+          <p><span id="storyText">Когда-то мы просто встретились. Потом появились долгие разговоры, совместные поездки и тысячи маленьких моментов, которые стали нашей общей жизнью.</span></p>
+          <p>Теперь мы хотим открыть новую главу и разделить её начало с вами.</p>
+          <div class="signature">С любовью, <span id="signatureNames">Анна и Максим</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section program" id="program">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <p class="eyebrow">План дня</p>
+          <h2>Программа торжества</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <span class="time">15:30</span>
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <span class="icon">✦</span>
+              <h3>Сбор гостей</h3>
+              <p>Легкие напитки, музыка и теплые встречи.</p>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <span class="time">16:00</span>
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <span class="icon">♡</span>
+              <h3>Церемония</h3>
+              <p>Самый важный и трогательный момент дня.</p>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <span class="time">17:00</span>
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <span class="icon">◇</span>
+              <h3>Праздничный ужин</h3>
+              <p>Тосты, музыка, танцы и вечер в кругу близких.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section place" id="place">
+      <div class="container place-grid">
+        <div class="place-visual reveal">
+          <div class="place-badge">12 · 09 · 2026</div>
+          <div class="arch"></div>
+        </div>
+        <div class="place-info reveal">
+          <p class="eyebrow">Место проведения</p>
+          <h2 id="venueName">Ресторан «Сад»</h2>
+          <p id="venueAddress">г. Ереван, ул. Примерная, 12</p>
+          <p class="muted">Начало сбора гостей в 15:30. Просим приехать немного заранее.</p>
+          <a class="btn btn-primary" id="mapLink" href="https://maps.google.com" target="_blank" rel="noopener">Открыть на карте</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section details">
+      <div class="container details-grid">
+        <article class="detail-card reveal">
+          <span>01</span>
+          <h3>Дресс-код</h3>
+          <p id="dressCodeText">Будем рады видеть вас в вечерних образах спокойных природных оттенков.</p>
+          <div class="palette"><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+        <article class="detail-card reveal">
+          <span>02</span>
+          <h3>Цветы</h3>
+          <p id="flowersText">Вместо букетов можно подарить бутылку любимого вина для нашей семейной коллекции.</p>
+        </article>
+        <article class="detail-card reveal">
+          <span>03</span>
+          <h3>Подарки</h3>
+          <p id="giftsText">Главный подарок для нас — ваше присутствие. Остальное можно удобно поместить в конверт.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section rsvp" id="rsvp">
+      <div class="container rsvp-wrap reveal">
+        <div>
+          <p class="eyebrow">Будете с нами?</p>
+          <h2>Подтвердите участие</h2>
+          <p>Пожалуйста, ответьте до <strong id="rsvpDeadline">20 августа 2026</strong>.</p>
+        </div>
+
+        <form id="rsvpForm" class="rsvp-form">
+          <label>
+            Ваше имя
+            <input id="guestName" type="text" placeholder="Например, Артур" required />
+          </label>
+
+          <fieldset>
+            <legend>Вы сможете прийти?</legend>
+            <label class="radio"><input type="radio" name="attendance" value="yes" required /> <span>Да, с радостью</span></label>
+            <label class="radio"><input type="radio" name="attendance" value="no" /> <span>К сожалению, не смогу</span></label>
+          </fieldset>
+
+          <label id="guestCountLabel">
+            Сколько человек придёт вместе с вами?
+            <select id="guestCount">
+              <option value="1">1 человек</option>
+              <option value="2">2 человека</option>
+              <option value="3">3 человека</option>
+              <option value="4">4 человека</option>
+              <option value="5">5 человек</option>
+              <option value="6">6 человек</option>
+            </select>
+          </label>
+
+          <label>
+            Номер телефона
+            <input id="guestPhone" type="tel" placeholder="Например, +374..." />
+          </label>
+
+          <label id="childrenLabel">
+            Будут ли с вами дети?
+            <select id="childrenCount">
+              <option value="0">Нет</option>
+              <option value="1">Да, 1 ребёнок</option>
+              <option value="2">Да, 2 ребёнка</option>
+              <option value="3">Да, 3 ребёнка</option>
+            </select>
+          </label>
+
+          <fieldset id="drinksField">
+            <legend>Какие напитки предпочитаете?</legend>
+            <div class="checkbox-grid">
+              <label class="radio"><input type="checkbox" name="drinks" value="Вино" /> <span>Вино</span></label>
+              <label class="radio"><input type="checkbox" name="drinks" value="Шампанское" /> <span>Шампанское</span></label>
+              <label class="radio"><input type="checkbox" name="drinks" value="Коньяк" /> <span>Коньяк</span></label>
+              <label class="radio"><input type="checkbox" name="drinks" value="Без алкоголя" /> <span>Без алкоголя</span></label>
+            </div>
+          </fieldset>
+
+          <label id="foodLabel">
+            Особенности питания
+            <input id="foodPreferences" type="text" placeholder="Например: без мяса, аллергия на орехи" />
+          </label>
+
+          <label>
+            Комментарий
+            <textarea id="guestComment" rows="3" placeholder="Любые пожелания или важная информация"></textarea>
+          </label>
+
+          <button class="btn btn-primary" type="submit">Отправить ответ</button>
+          <p class="form-note" id="formStatus">Ответ сохранится, и организатор увидит его в админ-панели.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand" id="brandFooter">A · M</div>
+      <p>До встречи на нашем празднике</p>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Ответ сохранён ✓</div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
