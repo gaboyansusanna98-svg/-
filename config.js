@@ -1,4 +1,4 @@
-// Подключение к Supabase. Создайте бесплатный проект на supabase.com
+// Подключение к Supabase. Создайте бесплатный проект на supabase.com.
 // и вставьте значения Project URL и anon public key.
 window.INVITE_CONFIG = {
   supabaseUrl: 'https://thvalctzmcxofwnoxyfy.supabase.co',
